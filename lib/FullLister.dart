@@ -84,12 +84,12 @@ class _FulllisterState extends State<Fulllister> {
       var link = "";
       if (!this.widget.isHome) {
         link =
-            "$PREAPI/${media_type}/${this.widget.id}/${this.widget.type.toString().toLowerCase()}?language=en-US&page=${pageKey}&api_key=57a8578601f52f3ab3457fb2545693b1";
+            "$PREAPI/${media_type}/${this.widget.id}/${this.widget.type.toString().toLowerCase()}?language=en-US&page=${pageKey}&api_key=$tmdbKey";
       } else {
         switch (this.widget.type) {
           case "Trending Actors":
             link =
-                "$PREAPI/person/popular?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&page=${pageKey}";
+                "$PREAPI/person/popular?api_key=$tmdbKey&language=en-US&page=${pageKey}";
             media_type = "person";
             setState(() {
               media_type = "person";
@@ -97,28 +97,28 @@ class _FulllisterState extends State<Fulllister> {
             break;
           case "Airing Today":
             link = PREAPI +
-                "/tv/airing_today?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&page=${pageKey}";
+                "/tv/airing_today?api_key=$tmdbKey&language=en-US&page=${pageKey}";
             setState(() {
               media_type = "tv";
             });
             break;
           case "Upcoming Movies":
             link = PREAPI +
-                "/movie/upcoming?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&page=${pageKey}";
+                "/movie/upcoming?api_key=$tmdbKey&language=en-US&page=${pageKey}";
             setState(() {
               media_type = "movie";
             });
             break;
           case "Most Popular Movies":
             link = PREAPI +
-                "/discover/movie?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&sort_by=popularity.desc&include_video=false&with_watch_monetization_types=flatrate&page=${pageKey}";
+                "/discover/movie?api_key=$tmdbKey&language=en-US&sort_by=popularity.desc&include_video=false&with_watch_monetization_types=flatrate&page=${pageKey}";
             setState(() {
               media_type = "movie";
             });
             break;
           case "Most Popular TV Shows":
             link = PREAPI +
-                "/discover/tv?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&sort_by=popularity.desc&include_video=false&with_watch_monetization_types=flatrate&page=${pageKey}";
+                "/discover/tv?api_key=$tmdbKey&language=en-US&sort_by=popularity.desc&include_video=false&with_watch_monetization_types=flatrate&page=${pageKey}";
             setState(() {
               media_type = "tv";
             });

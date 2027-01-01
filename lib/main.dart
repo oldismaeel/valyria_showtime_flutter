@@ -49,7 +49,7 @@ void main() async {
   // Initialize widget data on app start
   await WidgetDataService.initializeDefaultData();
 
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 var X = false;
@@ -86,6 +86,7 @@ const YOUTUBE_WATCH = "https://www.youtube.com/watch?v=";
 const WIKI_BASE = "https://www.wikidata.org/wiki/";
 const IMDB_NAME = "https://www.imdb.com/name/";
 const IMDB_ID = "https://www.imdb.com/title/";
+const tmdbKey = String.fromEnvironment('TMDB_KEY');
 var titleMargin = EdgeInsets.fromLTRB(50, 20, 50, 20);
 var mainPadd = EdgeInsets.all(20);
 var grayOP = Color(0x80dedede);
@@ -136,148 +137,28 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage>
     with SingleTickerProviderStateMixin {
-  var _index = 0;
-  late TabController _tabController;
-  GlobalKey _one = GlobalKey();
-  GlobalKey _widgetShowcaseKey = GlobalKey();
+  late final TabController _tabController;
+  final GlobalKey _one = GlobalKey();
   var isfirsttime = false;
-  var allMargin = EdgeInsets.all(0);
+  var allMargin = EdgeInsets.zero;
 
-  // List<WidgetItem> _widgetItems = [];
-
-  Future<void> _checkConnectivity() async {
-    var result = await Connectivity().checkConnectivity();
-    if (result.contains(ConnectivityResult.wifi) ||
-        result.contains(ConnectivityResult.mobile)) {
-      isOFFLINE = false;
-    } else if (result.contains(ConnectivityResult.none)) {
-      isOFFLINE = true;
-      Fluttertoast.showToast(msg: "No Network Connection");
-      HapticFeedback.mediumImpact();
-    }
-  }
-
-  Future<bool> checkAndRequestPermissions({required bool skipIfExists}) async {
-    if (!Platform.isAndroid && !Platform.isIOS) {
-      return false;
-    }
-
-    if (Platform.isAndroid) {
-      final deviceInfo = await DeviceInfoPlugin().androidInfo;
-      final sdkInt = deviceInfo.version.sdkInt;
-
-      var p = await Permission.photos.request();
-      if (p.isDenied) {
-        Permission.storage.request();
-      }
-    } else if (Platform.isIOS) {
-      return skipIfExists
-          ? await Permission.photos.request().isGranted
-          : await Permission.photosAddOnly.request().isGranted;
-    }
-    var margin = EdgeInsets.all(0);
-    if (Platform.isAndroid) {
-      margin = EdgeInsets.all(0);
-    } else {
-      margin = EdgeInsets.all(MediaQuery.of(context).size.width / 4);
-    }
-    setState(() {
-      allMargin = margin;
-    });
-    return false;
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    isFirstTimeUser();
-    // _loadWidgetItems();
-  }
-
-  // Future<void> _loadWidgetItems() async {
-  //   final items = await WidgetDataService.getWidgetData();
-  //   setState(() {
-  //     _widgetItems = items;
-  //   });
-  // }
-  //
-  // Future<void> _addWidgetItem(String text, String imageUrl) async {
-  //   final newItem = WidgetItem(text: text, imageUrl: imageUrl);
-  //   setState(() {
-  //     _widgetItems.add(newItem);
-  //   });
-  //
-  //   await WidgetDataService.saveWidgetData(_widgetItems);
-  //   await WidgetDataService.updateWidgetDataInPrefs(_widgetItems);
-  //
-  //   Fluttertoast.showToast(msg: "Item added to widget!");
-  // }
-  //
-  // Future<void> _removeWidgetItem(int index) async {
-  //   if (index >= 0 && index < _widgetItems.length) {
-  //     setState(() {
-  //       _widgetItems.removeAt(index);
-  //     });
-  //
-  //     await WidgetDataService.saveWidgetData(_widgetItems);
-  //     await WidgetDataService.updateWidgetDataInPrefs(_widgetItems);
-  //
-  //     Fluttertoast.showToast(msg: "Item removed from widget!");
-  //   }
-  // }
-
-  List<Tab> tabs = [
+  final List<Tab> tabs = const [
     Tab(icon: Icon(Icons.home)),
     Tab(icon: Icon(Icons.trending_up_rounded)),
     Tab(icon: Icon(Icons.star)),
     Tab(icon: Icon(Icons.search)),
   ];
 
-  List<Widget> widgetList = [HomeL(), Trending(), Top(), Search()];
-
-  Future<bool> isFirstTimeUser() async {
-    final prefs = await SharedPreferences.getInstance();
-    final isFirstTime = prefs.getBool("isFirstTime") ?? true;
-    setState(() {
-      isfirsttime = isFirstTime;
-    });
-    prefs.setBool("isFirstTime", isFirstTime);
-    return isFirstTime;
-  }
+  final List<Widget> widgetList = [HomeL(), Trending(), Top(), Search()];
 
   @override
   void initState() {
-    checkAndRequestPermissions(skipIfExists: true);
-
-    final QuickActions quickActions = const QuickActions();
-    quickActions.initialize((shortcutType) {
-      setState(() {
-        _index = int.parse(shortcutType);
-      });
-      _tabController.index = int.parse(shortcutType);
-    });
-
-    quickActions.setShortcutItems(<ShortcutItem>[
-      const ShortcutItem(
-        type: '0',
-        localizedTitle: 'HOME',
-        localizedSubtitle: "HOME",
-        icon: "@drawable/chome",
-      ),
-      const ShortcutItem(
-        type: '1',
-        localizedTitle: 'TRENDING',
-        icon: '@drawable/ctrend',
-      ),
-      const ShortcutItem(
-          type: "2", localizedTitle: "TOP", icon: "@drawable/cstar"),
-      const ShortcutItem(
-          type: "3", localizedTitle: "SEARCH", icon: "@drawable/csearch"),
-    ]).then((void _) {});
-
-    _tabController = TabController(length: tabs.length, vsync: this);
-
     super.initState();
+    _tabController = TabController(length: tabs.length, vsync: this);
+    _setUpQuickActions();
+    _checkAndRequestPermissions();
+    _checkFirstTimeUser();
+    _checkConnectivity();
   }
 
   @override
@@ -286,133 +167,127 @@ class _MyHomePageState extends State<MyHomePage>
     super.dispose();
   }
 
+  void _setUpQuickActions() {
+    const quickActions = QuickActions();
+    quickActions.initialize((shortcutType) {
+      if (!mounted) return;
+      _tabController.index = int.parse(shortcutType);
+    });
+    quickActions.setShortcutItems(const [
+      ShortcutItem(
+        type: '0',
+        localizedTitle: 'HOME',
+        localizedSubtitle: 'HOME',
+        icon: 'chome',
+      ),
+      ShortcutItem(type: '1', localizedTitle: 'TRENDING', icon: 'ctrend'),
+      ShortcutItem(type: '2', localizedTitle: 'TOP', icon: 'cstar'),
+      ShortcutItem(type: '3', localizedTitle: 'SEARCH', icon: 'csearch'),
+    ]);
+  }
+
+  Future<void> _checkConnectivity() async {
+    final result = await Connectivity().checkConnectivity();
+    isOFFLINE = result.contains(ConnectivityResult.none);
+    if (isOFFLINE) {
+      Fluttertoast.showToast(msg: "No Network Connection");
+      HapticFeedback.mediumImpact();
+    }
+  }
+
+  Future<void> _checkAndRequestPermissions() async {
+    if (Platform.isAndroid) {
+      final info = await DeviceInfoPlugin().androidInfo;
+      // Android 13+ (SDK 33) uses photos; older versions use storage.
+      if (info.version.sdkInt >= 33) {
+        await Permission.photos.request();
+      } else {
+        await Permission.storage.request();
+      }
+    } else if (Platform.isIOS) {
+      await Permission.photos.request();
+      if (!mounted) return;
+      setState(() {
+        allMargin = EdgeInsets.all(MediaQuery.of(context).size.width / 4);
+      });
+    }
+  }
+
+  Future<void> _checkFirstTimeUser() async {
+    final prefs = await SharedPreferences.getInstance();
+    final isFirstTime = prefs.getBool("isFirstTime") ?? true;
+    if (!mounted || !isFirstTime) return;
+    setState(() => isfirsttime = true);
+    await prefs.setBool("isFirstTime", false);
+  }
+
   @override
   Widget build(BuildContext context) {
-    _checkConnectivity();
     return DefaultTabController(
-        initialIndex: 0,
-        animationDuration: Duration(milliseconds: 200),
+        animationDuration: const Duration(milliseconds: 200),
         length: tabs.length,
         child: ShowCaseWidget(builder: (BuildContext context) {
           if (isfirsttime) {
-            WidgetsBinding.instance.addPostFrameCallback((_) =>
-                ShowCaseWidget.of(context)
-                    .startShowCase([_one, _widgetShowcaseKey]));
+            isfirsttime = false;
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (context.mounted) {
+                ShowCaseWidget.of(context).startShowCase([_one]);
+              }
+            });
           }
 
           return Scaffold(
-            floatingActionButton: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // WIDGET MANAGEMENT BUTTON
-                // Showcase(
-                //   key: _widgetShowcaseKey,
-                //   blurValue: 0.5,
-                //   titlePadding: EdgeInsets.all(20),
-                //   tooltipBackgroundColor:
-                //       Theme.of(context).colorScheme.inversePrimary,
-                //   textColor: Colors.white,
-                //   disposeOnTap: true,
-                //   onTargetClick: () {
-                //     ShowCaseWidget.of(context).dismiss();
-                //     setState(() {
-                //       isfirsttime = false;
-                //     });
-                //   },
-                //   description: 'Manage your home screen widget items',
-                //   child: Container(
-                //     margin: EdgeInsets.only(bottom: 10),
-                //     child: OpenContainer(
-                //       closedColor: Colors.transparent,
-                //       closedShape: RoundedRectangleBorder(
-                //           borderRadius: BorderRadius.all(Radius.circular(20))),
-                //       closedElevation: 100,
-                //       closedBuilder: (context, action) {
-                //         return FloatingActionButton(
-                //           backgroundColor: Colors.orange,
-                //           tooltip: "Manage Widget Items",
-                //           onPressed: action,
-                //           child: Icon(Icons.widgets),
-                //           shape: RoundedRectangleBorder(
-                //               side: BorderSide(width: 2, color: Colors.white),
-                //               borderRadius: BorderRadius.circular(100)),
-                //         );
-                //       },
-                //       openBuilder: (context, action) {
-                //         return WidgetManagementScreen(
-                //           items: _widgetItems,
-                //           onItemAdded: _addWidgetItem,
-                //           onItemRemoved: _removeWidgetItem,
-                //         );
-                //       },
-                //       transitionDuration: Duration(milliseconds: 500),
-                //     ),
-                //   ),
-                // ),
-                // WATCH LATER BUTTON
-                Showcase(
-                    key: _one,
-                    blurValue: 0.5,
-                    titlePadding: EdgeInsets.all(20),
-                    tooltipBackgroundColor:
-                        Theme.of(context).colorScheme.inversePrimary,
-                    textColor: Colors.white,
-                    disposeOnTap: true,
-                    onTargetClick: () {
-                      ShowCaseWidget.of(context).dismiss();
-                      setState(() {
-                        isfirsttime = false;
-                      });
-                    },
-                    description:
-                        'Save Your Movies and TV Series to Watch Later',
-                    child: Container(
-                      margin: allMargin,
-                      child: LiquidGlassLayer(
-                        settings: LiquidGlassSettings(
-                          blur: 1.0,
-                          saturation: 2,
-                          lightIntensity: 20,
-                          glassColor:
-                              Theme.of(context).colorScheme.inversePrimary,
-                          thickness: 20,
-                          refractiveIndex: 8,
-                          lightAngle: 5,
-                          ambientStrength: 50,
-                        ),
-                        child: LiquidStretch(
-                          stretch: 0.9,
-                          hitTestBehavior: HitTestBehavior.translucent,
-                          interactionScale: 1.2,
-                          child: LiquidGlass(
-                            shape: LiquidRoundedSuperellipse(
-                              borderRadius: 20,
-                            ),
-                            child: OpenContainer(
-                              closedColor: Colors.transparent,
-                              closedShape: RoundedRectangleBorder(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(20))),
-                              closedElevation: 100,
-                              closedBuilder: (context, action) {
-                                return FloatingActionButton.extended(
-                                  backgroundColor: Colors.transparent,
-                                  tooltip: "Save What you Want to Watch Later",
-                                  onPressed: action,
-                                  label: Text("Watch Later"),
-                                  icon: Icon(Icons.list),
-                                );
-                              },
-                              openBuilder: (context, action) {
-                                return Watchlater();
-                              },
-                              transitionDuration: Duration(milliseconds: 500),
-                            ),
-                          ),
-                        ),
+            floatingActionButton: Showcase(
+              key: _one,
+              blurValue: 0.5,
+              titlePadding: EdgeInsets.all(20),
+              tooltipBackgroundColor:
+                  Theme.of(context).colorScheme.inversePrimary,
+              textColor: Colors.white,
+              disposeOnTap: true,
+              onTargetClick: () => ShowCaseWidget.of(context).dismiss(),
+              description: 'Save Your Movies and TV Series to Watch Later',
+              child: Container(
+                margin: allMargin,
+                child: LiquidGlassLayer(
+                  settings: LiquidGlassSettings(
+                    blur: 1.0,
+                    saturation: 2,
+                    lightIntensity: 20,
+                    glassColor: Theme.of(context).colorScheme.inversePrimary,
+                    thickness: 20,
+                    refractiveIndex: 8,
+                    lightAngle: 5,
+                    ambientStrength: 50,
+                  ),
+                  child: LiquidStretch(
+                    stretch: 0.9,
+                    hitTestBehavior: HitTestBehavior.translucent,
+                    interactionScale: 1.2,
+                    child: LiquidGlass(
+                      shape: LiquidRoundedSuperellipse(borderRadius: 20),
+                      child: OpenContainer(
+                        closedColor: Colors.transparent,
+                        closedShape: RoundedRectangleBorder(
+                            borderRadius:
+                                BorderRadius.all(Radius.circular(20))),
+                        closedElevation: 100,
+                        closedBuilder: (context, action) {
+                          return FloatingActionButton.extended(
+                            backgroundColor: Colors.transparent,
+                            tooltip: "Save What you Want to Watch Later",
+                            onPressed: action,
+                            label: Text("Watch Later"),
+                            icon: Icon(Icons.list),
+                          );
+                        },
+                        openBuilder: (context, action) => Watchlater(),
+                        transitionDuration: Duration(milliseconds: 500),
                       ),
-                    ))
-              ],
+                    ),
+                  ),
+                ),
+              ),
             ),
             appBar: AppBar(
               backgroundColor: Theme.of(context).colorScheme.inversePrimary,
@@ -434,11 +309,6 @@ class _MyHomePageState extends State<MyHomePage>
                 indicatorWeight: 1,
                 unselectedLabelColor: Colors.white,
                 dividerColor: Colors.transparent,
-                onTap: (index) {
-                  setState(() {
-                    _index = index;
-                  });
-                },
                 tabs: tabs,
                 controller: _tabController,
               ),

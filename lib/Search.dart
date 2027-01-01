@@ -86,7 +86,7 @@ class _SearchState extends State<Search> {
       var dio = Dio();
       // Create a request
       var request = await dio.get(PREAPI +
-          "/search/multi?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&sort_by=vote_average.desc&include_adult=$X&query=$word&page=1");
+          "/search/multi?api_key=$tmdbKey&language=en-US&sort_by=vote_average.desc&include_adult=$X&query=$word&page=1");
       // Send the request
       if (request.statusCode == 200) {
         var Sresults = request.data['results'];

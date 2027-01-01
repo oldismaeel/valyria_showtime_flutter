@@ -45,7 +45,7 @@ class _RaterState extends State<Rater> {
       seasons += "season/" + i.toString() + ",";
     }
     final req = await dio.get(
-        "$PREAPI/tv/$id?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&append_to_response=external_ids,$seasons");
+        "$PREAPI/tv/$id?api_key=$tmdbKey&language=en-US&append_to_response=external_ids,$seasons");
 
     if (req.statusCode == 200) {
       var results = req.data;

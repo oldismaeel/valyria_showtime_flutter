@@ -81,7 +81,7 @@ class _PostererState extends State<Posterer> {
         seasons += "season/" + i.toString() + ",";
       }
       final req = await dio.get(PREAPI +
-          "/$sts/$id?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&append_to_response=external_ids,$seasons");
+          "/$sts/$id?api_key=$tmdbKey&language=en-US&append_to_response=external_ids,$seasons");
       if (req.statusCode == 200) {
         _results = req.data;
         for (int j = 1; j <= this.widget.ns; j++) {

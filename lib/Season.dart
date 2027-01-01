@@ -55,7 +55,7 @@ class _SeasonState extends State<Season> {
     List<List<Color>> maincolors = [];
 
     var req = await dio.get(PREAPI +
-        "/tv/$id/season/$sid?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US");
+        "/tv/$id/season/$sid?api_key=$tmdbKey&language=en-US");
     if (req.statusCode == 200) {
       HapticFeedback.lightImpact();
       _results = req.data;

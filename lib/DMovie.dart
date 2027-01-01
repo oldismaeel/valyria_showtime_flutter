@@ -138,7 +138,7 @@ class _DMovieState extends State<DMovie> {
     try {
       final id = widget.ID.toString();
       final req = await _dio.get(
-          "$PREAPI/movie/$id?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&append_to_response=external_ids,keywords,alternative_titles,aggregate_credits,videos,combined_credits,credits,recommendations,similar,images,reviews");
+          "$PREAPI/movie/$id?api_key=$tmdbKey&language=en-US&append_to_response=external_ids,keywords,alternative_titles,aggregate_credits,videos,combined_credits,credits,recommendations,similar,images,reviews");
 
       if (req.statusCode != 200) {
         HapticFeedback.lightImpact();
@@ -206,7 +206,7 @@ class _DMovieState extends State<DMovie> {
 
   Future<void> _getImages() async {
     final res = await _dio.get(
-        "$PREAPI/${widget.media_type}/${widget.ID}/images?api_key=57a8578601f52f3ab3457fb2545693b1");
+        "$PREAPI/${widget.media_type}/${widget.ID}/images?api_key=$tmdbKey");
     if (res.statusCode != 200 || !mounted) return;
 
     _images.value = _MovieImages(

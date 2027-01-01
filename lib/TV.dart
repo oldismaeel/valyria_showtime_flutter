@@ -69,7 +69,7 @@ class _TVState extends State<TV> with AutomaticKeepAliveClientMixin {
 
     // Fetch data from the API
     final response = await dio.get(
-        "$PREAPI/tv/top_rated?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&page=$pageKey");
+        "$PREAPI/tv/top_rated?api_key=$tmdbKey&language=en-US&page=$pageKey");
     if (response.statusCode == 200) {
       var jsonRes = response.data;
       List results = jsonRes['results']; // Get the results from the response

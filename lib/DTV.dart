@@ -140,7 +140,7 @@ class _DTVState extends State<DTV> {
     try {
       final id = widget.ID.toString();
       final req = await _dio.get(
-          "$PREAPI/tv/$id?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&append_to_response=external_ids,keywords,alternative_titles,aggregate_credits,videos,combined_credits,credits,recommendations,similar,images,reviews");
+          "$PREAPI/tv/$id?api_key=$tmdbKey&language=en-US&append_to_response=external_ids,keywords,alternative_titles,aggregate_credits,videos,combined_credits,credits,recommendations,similar,images,reviews");
 
       if (req.statusCode != 200) {
         HapticFeedback.lightImpact();
@@ -217,7 +217,7 @@ class _DTVState extends State<DTV> {
   Future<void> _getImages() async {
     if (!mounted) return;
     final res = await _dio.get(
-        "$PREAPI/tv/${widget.ID}/images?api_key=57a8578601f52f3ab3457fb2545693b1");
+        "$PREAPI/tv/${widget.ID}/images?api_key=$tmdbKey");
     if (res.statusCode != 200) {
       Fluttertoast.showToast(msg: "error");
       return;

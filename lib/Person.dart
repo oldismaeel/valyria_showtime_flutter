@@ -76,7 +76,7 @@ class _PersonState extends State<Person> {
     try {
       var dio = Dio();
       final response = await dio.get(
-          "$PREAPI/person/${widget.ID}?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&append_to_response=external_ids,keywords,alternative_titles,aggregate_credits,videos,combined_credits,credits,recommendations,similar,images,reviews");
+          "$PREAPI/person/${widget.ID}?api_key=$tmdbKey&language=en-US&append_to_response=external_ids,keywords,alternative_titles,aggregate_credits,videos,combined_credits,credits,recommendations,similar,images,reviews");
 
       if (response.statusCode == 200) {
         HapticFeedback.lightImpact();

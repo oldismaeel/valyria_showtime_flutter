@@ -68,7 +68,7 @@ class _MovieState extends State<Movie> with AutomaticKeepAliveClientMixin {
     var dio = Dio();
     // Fetch data from the API
     final response = await dio.get(
-        "$PREAPI/movie/top_rated?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&page=$pageKey");
+        "$PREAPI/movie/top_rated?api_key=$tmdbKey&language=en-US&page=$pageKey");
     if (response.statusCode == 200) {
       var jsonRes = response.data;
       List results = jsonRes['results']; // Get the results from the response

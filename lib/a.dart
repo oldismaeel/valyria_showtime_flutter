@@ -95,7 +95,7 @@
 //
 //   void getTrend() async {
 //     var res = await http.get(Uri.parse(
-//         '$PREAPI/trending/all/day?api_key=57a8578601f52f3ab3457fb2545693b1&page=$PAGE&include_adult=false'));
+//         '$PREAPI/trending/all/day?api_key=$tmdbKey&page=$PAGE&include_adult=false'));
 //     if (res.statusCode == 200) {
 //       var jsonRes = jsonDecode(res.body);
 //       var results = jsonRes['results'];
@@ -117,7 +117,7 @@
 //
 //   void trendActors() async {
 //     var res = await http.get(Uri.parse(PREAPI +
-//         "/person/popular?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US"));
+//         "/person/popular?api_key=$tmdbKey&language=en-US"));
 //
 //     if (res.statusCode == 200) {
 //       var jsonRes = jsonDecode(res.body);
@@ -150,7 +150,7 @@
 //
 //   void getAiring() async {
 //     var httpReq = await http.get(Uri.parse(PREAPI +
-//         "/tv/airing_today?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US"));
+//         "/tv/airing_today?api_key=$tmdbKey&language=en-US"));
 //     if (httpReq.statusCode == 200) {
 //       var jsonRes = jsonDecode(httpReq.body);
 //       var results = jsonRes['results'];
@@ -169,7 +169,7 @@
 //
 //   void upcoming() async {
 //     var httpReq = await http.get(Uri.parse(PREAPI +
-//         "/movie/upcoming?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US"));
+//         "/movie/upcoming?api_key=$tmdbKey&language=en-US"));
 //     if (httpReq.statusCode == 200) {
 //       var jsonRes = jsonDecode(httpReq.body);
 //       var results = jsonRes['results'];
@@ -187,7 +187,7 @@
 //
 //   void mostPopular(type) async {
 //     var httpReq = await http.get(Uri.parse(PREAPI +
-//         "/discover/$type?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&sort_by=popularity.desc&include_video=false&with_watch_monetization_types=flatrate"));
+//         "/discover/$type?api_key=$tmdbKey&language=en-US&sort_by=popularity.desc&include_video=false&with_watch_monetization_types=flatrate"));
 //     if (httpReq.statusCode == 200) {
 //       var jsonRes = jsonDecode(httpReq.body);
 //       var results = jsonRes['results'];

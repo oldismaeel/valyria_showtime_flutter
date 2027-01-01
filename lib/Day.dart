@@ -54,7 +54,7 @@ class _DayState extends State<Day> with AutomaticKeepAliveClientMixin {
     var dio = Dio();
     // Fetch data from the API
     final response = await dio.get(
-        "$PREAPI/trending/all/day?api_key=57a8578601f52f3ab3457fb2545693b1&page=$pageKey");
+        "$PREAPI/trending/all/day?api_key=$tmdbKey&page=$pageKey");
     if (response.statusCode == 200) {
       var jsonRes = response.data;
       List results = jsonRes['results']; // Get the results from the response

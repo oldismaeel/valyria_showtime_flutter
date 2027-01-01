@@ -48,8 +48,8 @@ class _NetworkState extends State<Network> {
     try {
       // Check if it's a network or company and use appropriate endpoint
       String endpoint = widget.type == "company"
-          ? "/company/$id?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US"
-          : "/network/$id?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US";
+          ? "/company/$id?api_key=$tmdbKey&language=en-US"
+          : "/network/$id?api_key=$tmdbKey&language=en-US";
 
       var req = await dio.get(PREAPI + endpoint);
       if (req.statusCode == 200) {
@@ -79,14 +79,14 @@ class _NetworkState extends State<Network> {
             ? "with_companies=$id"
             : "with_networks=$id";
         var tvReq = await dio.get(PREAPI +
-            "/discover/tv?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&$tvDiscoverParam&sort_by=popularity.desc&page=1");
+            "/discover/tv?api_key=$tmdbKey&language=en-US&$tvDiscoverParam&sort_by=popularity.desc&page=1");
         if (tvReq.statusCode == 200) {
           _tvShows = List.from(tvReq.data['results']);
         }
 
         // Get movies - both use with_companies
         var movieReq = await dio.get(PREAPI +
-            "/discover/movie?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&with_companies=$id&sort_by=popularity.desc&page=1");
+            "/discover/movie?api_key=$tmdbKey&language=en-US&with_companies=$id&sort_by=popularity.desc&page=1");
         if (movieReq.statusCode == 200) {
           _movies = List.from(movieReq.data['results']);
         }

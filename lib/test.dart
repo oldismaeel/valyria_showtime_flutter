@@ -48,7 +48,7 @@
 //     var eid = this.eid;
 //     try {
 //       var req = await dio.get(PREAPI +
-//           "/tv/$id/season/$sid/episode/$eid?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US");
+//           "/tv/$id/season/$sid/episode/$eid?api_key=$tmdbKey&language=en-US");
 //       if (req.statusCode == 200) {
 //         _results = req.data;
 //         if (_results['still_path'] != null) {
@@ -63,7 +63,7 @@
 //           _datas.add(_results['vote_average'].toString());
 //           _datas.add(_results['vote_count'].toString());
 //           var reqs = await dio.get(PREAPI +
-//               "/tv/$id/season/$sid?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US");
+//               "/tv/$id/season/$sid?api_key=$tmdbKey&language=en-US");
 //           if (reqs.statusCode == 200) {
 //             _season = reqs.data;
 //             _isLoaded = true;

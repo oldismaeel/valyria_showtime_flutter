@@ -96,7 +96,7 @@ class _HomeLState extends State<HomeL> with AutomaticKeepAliveClientMixin {
       ];
     }
     var res = await dio.get(
-        '$PREAPI/trending/all/day?api_key=57a8578601f52f3ab3457fb2545693b1&page=$PAGE&include_adult=false');
+        '$PREAPI/trending/all/day?api_key=$tmdbKey&page=$PAGE&include_adult=false');
     if (res.statusCode == 200) {
       var jsonRes = res.data;
       var TRresults = jsonRes['results'];
@@ -154,7 +154,7 @@ class _HomeLState extends State<HomeL> with AutomaticKeepAliveClientMixin {
 
   void trendActors() async {
     var res = await dio.get(
-        "$PREAPI/person/popular?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US");
+        "$PREAPI/person/popular?api_key=$tmdbKey&language=en-US");
 
     if (res.statusCode == 200) {
       var jsonRes = res.data;
@@ -356,21 +356,21 @@ class _HomeLState extends State<HomeL> with AutomaticKeepAliveClientMixin {
     switch (type) {
       case "airing":
         url = PREAPI +
-            "/tv/airing_today?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US";
+            "/tv/airing_today?api_key=$tmdbKey&language=en-US";
 
         break;
       case "upcomingmovies":
         url = PREAPI +
-            "/movie/upcoming?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US";
+            "/movie/upcoming?api_key=$tmdbKey&language=en-US";
 
         break;
       case "mostpopularmovies":
         url = PREAPI +
-            "/discover/movie?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&sort_by=popularity.desc&include_video=false&with_watch_monetization_types=flatrate";
+            "/discover/movie?api_key=$tmdbKey&language=en-US&sort_by=popularity.desc&include_video=false&with_watch_monetization_types=flatrate";
         break;
       case "mostpopulartvshows":
         url = PREAPI +
-            "/discover/tv?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&sort_by=popularity.desc&include_video=false&with_watch_monetization_types=flatrate";
+            "/discover/tv?api_key=$tmdbKey&language=en-US&sort_by=popularity.desc&include_video=false&with_watch_monetization_types=flatrate";
         break;
     }
     var httpReq = await dio.get(url);

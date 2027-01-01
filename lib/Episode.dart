@@ -66,11 +66,11 @@ class _EpisodeState extends State<Episode> {
     List<List<Color>> maincolors = [];
     try {
       var req = await dio.get(PREAPI +
-          "/tv/$id/season/$sid/episode/$eid?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&append_to_response=external_ids");
+          "/tv/$id/season/$sid/episode/$eid?api_key=$tmdbKey&language=en-US&append_to_response=external_ids");
       if (req.statusCode == 200) {
         print(req.realUri);
         print(PREAPI +
-            "/tv/$id/season/$sid/episode/$eid?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&append_to_response=external_ids");
+            "/tv/$id/season/$sid/episode/$eid?api_key=$tmdbKey&language=en-US&append_to_response=external_ids");
         HapticFeedback.lightImpact();
         _results = req.data;
         var DeviceData = await getDeviceInfo();
@@ -99,7 +99,7 @@ class _EpisodeState extends State<Episode> {
           _img = "";
         }
         var reqs = await dio.get(PREAPI +
-            "/tv/$id/season/$sid?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US");
+            "/tv/$id/season/$sid?api_key=$tmdbKey&language=en-US");
         if (reqs.statusCode == 200) {
           _season = reqs.data;
           isloaded = true;
@@ -112,9 +112,9 @@ class _EpisodeState extends State<Episode> {
         // since TMDB attaches external_ids to whatever object the base
         // endpoint returns.
         var reqShow = await dio.get(PREAPI +
-            "/tv/$id/external_ids?api_key=57a8578601f52f3ab3457fb2545693b1");
+            "/tv/$id/external_ids?api_key=$tmdbKey");
         print(PREAPI +
-            "/tv/$id/external_ids?api_key=57a8578601f52f3ab3457fb2545693b1");
+            "/tv/$id/external_ids?api_key=$tmdbKey");
         if (reqShow.statusCode == 200) {
           _show = reqShow.data;
         }

@@ -178,20 +178,20 @@ String typePicker(type, page) {
   switch (type) {
     case "TD":
       url =
-      "$PREAPI/trending/all/day?api_key=57a8578601f52f3ab3457fb2545693b1&page=1";
+      "$PREAPI/trending/all/day?api_key=$tmdbKey&page=1";
       ;
       break;
     case "TW":
       url =
-      "$PREAPI/trending/all/week?api_key=57a8578601f52f3ab3457fb2545693b1&page=$page";
+      "$PREAPI/trending/all/week?api_key=$tmdbKey&page=$page";
       break;
     case "TM":
       url =
-      "$PREAPI/movie/top_rated?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&page=$page";
+      "$PREAPI/movie/top_rated?api_key=$tmdbKey&language=en-US&page=$page";
       break;
     case "TT":
       url =
-      "$PREAPI/tv/top_rated?api_key=57a8578601f52f3ab3457fb2545693b1&language=en-US&page=$page";
+      "$PREAPI/tv/top_rated?api_key=$tmdbKey&language=en-US&page=$page";
       break;
     default:
       url = "";
