@@ -153,8 +153,8 @@ class _HomeLState extends State<HomeL> with AutomaticKeepAliveClientMixin {
   }
 
   void trendActors() async {
-    var res = await dio.get(
-        "$PREAPI/person/popular?api_key=$tmdbKey&language=en-US");
+    var res =
+        await dio.get("$PREAPI/person/popular?api_key=$tmdbKey&language=en-US");
 
     if (res.statusCode == 200) {
       var jsonRes = res.data;
@@ -355,13 +355,11 @@ class _HomeLState extends State<HomeL> with AutomaticKeepAliveClientMixin {
     var url = "";
     switch (type) {
       case "airing":
-        url = PREAPI +
-            "/tv/airing_today?api_key=$tmdbKey&language=en-US";
+        url = PREAPI + "/tv/airing_today?api_key=$tmdbKey&language=en-US";
 
         break;
       case "upcomingmovies":
-        url = PREAPI +
-            "/movie/upcoming?api_key=$tmdbKey&language=en-US";
+        url = PREAPI + "/movie/upcoming?api_key=$tmdbKey&language=en-US";
 
         break;
       case "mostpopularmovies":

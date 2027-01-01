@@ -1,51 +1,23 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
-.DS_Store
-.atom/
-.build/
-.buildlog/
-.history
-.svn/
-.swiftpm/
-migrate_working_dir/
+# Ignore everything in the project root
+/*
 
-# IntelliJ related
-*.iml
-*.ipr
-*.iws
-.idea/
+# Allow only these
+!/.gitignore
+!/README.md
+!/pubspec.yaml
+!/lib/
+!/assets/
+!/fonts/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
-
-# Flutter/Dart/Pub related
-**/doc/api/
-**/ios/Flutter/.last_build_id
-.dart_tool/
-.flutter-plugins-dependencies
-.pub-cache/
-.pub/
-/build/
-/coverage/
-
-# Symbolication related
-app.*.symbols
-
-# Obfuscation related
-app.*.map.json
-
-# Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
-/android/app/release
-*.jks
-*.keystore
-android/key.properties
-android/local.properties
+# Never upload, even inside allowed folders
 .env
 env.json
+*.jks
+*.keystore
+key.properties
+local.properties
+*.log
+.DS_Store
+
+# Remove this line if you want the server list public
+assets/servers.json

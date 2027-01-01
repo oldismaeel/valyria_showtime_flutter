@@ -587,7 +587,8 @@ class _LinkRow extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           splashColor: Colors.white12,
           highlightColor: Colors.white10,
-          onLongPress: onCopy, // long-press a row to copy its link
+          onLongPress: onCopy,
+          // long-press a row to copy its link
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
             child: Row(
@@ -653,6 +654,7 @@ class _LinkRow extends StatelessWidget {
 
 class _TagPill extends StatelessWidget {
   final String text;
+
   const _TagPill(this.text);
 
   @override
@@ -956,6 +958,7 @@ class _Bone extends StatelessWidget {
 
 class _Shimmer extends StatefulWidget {
   final Widget child;
+
   const _Shimmer({required this.child});
 
   @override
@@ -1001,6 +1004,7 @@ class _ShimmerState extends State<_Shimmer>
 
 class _SlideGradient extends GradientTransform {
   final double t;
+
   const _SlideGradient(this.t);
 
   @override

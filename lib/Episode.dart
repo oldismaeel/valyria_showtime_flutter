@@ -98,8 +98,8 @@ class _EpisodeState extends State<Episode> {
           _isAsset = true;
           _img = "";
         }
-        var reqs = await dio.get(PREAPI +
-            "/tv/$id/season/$sid?api_key=$tmdbKey&language=en-US");
+        var reqs = await dio.get(
+            PREAPI + "/tv/$id/season/$sid?api_key=$tmdbKey&language=en-US");
         if (reqs.statusCode == 200) {
           _season = reqs.data;
           isloaded = true;
@@ -111,10 +111,9 @@ class _EpisodeState extends State<Episode> {
         // on the bare /tv/$id endpoint (not the episode or season endpoint),
         // since TMDB attaches external_ids to whatever object the base
         // endpoint returns.
-        var reqShow = await dio.get(PREAPI +
-            "/tv/$id/external_ids?api_key=$tmdbKey");
-        print(PREAPI +
-            "/tv/$id/external_ids?api_key=$tmdbKey");
+        var reqShow =
+            await dio.get(PREAPI + "/tv/$id/external_ids?api_key=$tmdbKey");
+        print(PREAPI + "/tv/$id/external_ids?api_key=$tmdbKey");
         if (reqShow.statusCode == 200) {
           _show = reqShow.data;
         }

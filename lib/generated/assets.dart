@@ -53,5 +53,4 @@ class Assets {
   static const String valyriashowAssetsNores = 'assets/nores.png';
   static const String valyriashowAssetsPopcorn = 'assets/popcorn.json';
   static const String valyriashowAssetsY = 'assets/y.png';
-
 }

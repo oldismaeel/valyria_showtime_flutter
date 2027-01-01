@@ -11,6 +11,7 @@ final _releaseUrl = Uri.https(
   'github.com',
   '/$_owner/$_repo/releases/latest/download/app-release.apk',
 );
+
 Future<void> checkForUpdates(BuildContext context) async {
   try {
     final release = await ota.checkForUpdate();

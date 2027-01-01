@@ -216,8 +216,8 @@ class _DTVState extends State<DTV> {
 
   Future<void> _getImages() async {
     if (!mounted) return;
-    final res = await _dio.get(
-        "$PREAPI/tv/${widget.ID}/images?api_key=$tmdbKey");
+    final res =
+        await _dio.get("$PREAPI/tv/${widget.ID}/images?api_key=$tmdbKey");
     if (res.statusCode != 200) {
       Fluttertoast.showToast(msg: "error");
       return;
