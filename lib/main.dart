@@ -19,6 +19,7 @@ import 'package:showcaseview/showcaseview.dart';
 import 'package:valyriashowtimes/DataModel.dart';
 import 'package:valyriashowtimes/Functions.dart';
 import 'package:valyriashowtimes/WatchLater.dart';
+import 'package:valyriashowtimes/secrets.dart';
 import 'package:valyriashowtimes/theme/Theme.dart';
 
 import 'Home.dart';
@@ -86,7 +87,7 @@ const YOUTUBE_WATCH = "https://www.youtube.com/watch?v=";
 const WIKI_BASE = "https://www.wikidata.org/wiki/";
 const IMDB_NAME = "https://www.imdb.com/name/";
 const IMDB_ID = "https://www.imdb.com/title/";
-const tmdbKey = String.fromEnvironment('TMDB_KEY');
+const tmdbKey = StmdbKey;
 var titleMargin = EdgeInsets.fromLTRB(50, 20, 50, 20);
 var mainPadd = EdgeInsets.all(20);
 var grayOP = Color(0x80dedede);

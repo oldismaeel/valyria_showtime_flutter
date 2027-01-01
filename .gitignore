@@ -12,6 +12,7 @@
 # Never upload, even inside allowed folders
 .env
 env.json
+lib/secrets.dart
 *.jks
 *.keystore
 key.properties

@@ -153,6 +153,7 @@ class _HomeLState extends State<HomeL> with AutomaticKeepAliveClientMixin {
   }
 
   void trendActors() async {
+    debugPrint('TMDB key length: ${tmdbKey.length}');
     var res =
         await dio.get("$PREAPI/person/popular?api_key=$tmdbKey&language=en-US");
 
