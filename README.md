@@ -1,49 +1,52 @@
-Valyria Showtime
-Fixes
-Build: `abc_*` resource errors
-AppCompat's internal files had been copied into `android/app/src/main/res`. Delete the copied `abc_*` files (back up first), then run:
-```powershell
-flutter clean
+<div align="center">
+
+<img src="assets/icon.png" alt="Valyria Showtime icon" width="180">
+
+# 🐉 Valyria Showtime 🍿
+
+**Lights off. Snacks ready. Press play.** ▶️
+
+</div>
+
+## ✨ What's inside
+
+- 🌐 **22 servers** for watching and downloading
+- 💎 **Up to 4K**, depending on the title and server
+- ⚡ **IDM support** for downloads
+- 🔍 **Search** movies, TV shows and actors
+- 🎭 **Cast and title details**, powered by the TMDB API
+- 🔥 **Trending and Top** lists for when you can't decide
+- 📌 **Watch Later**, for your ever-growing list
+- 🚀 **Home screen shortcuts** to jump straight in
+- 🔔 **Update alerts** when a new version drops
+
+## 📲 Get started in 3 steps
+
+1. 📥 Grab the APK from the [latest release](https://github.com/oldismaeel/valyria_showtime_flutter/releases/latest).
+2. 🛠️ Open it and allow installation if Android asks.
+3. 🍿 Pick something great and enjoy!
+
+## ⬇️ Downloading with IDM
+
+1. Install IDM (Internet Download Manager).
+2. Choose your title, server and quality.
+3. Send the link to IDM and let it work its magic. 🪄
+
+## 🧑‍💻 For developers
+
+```bash
+git clone https://github.com/oldismaeel/valyria_showtime_flutter.git
+cd valyria_showtime_flutter
 flutter pub get
 flutter run
 ```
-App name
-Android: `android:label` in `android/app/src/main/AndroidManifest.xml`
-iOS: `CFBundleDisplayName` in `ios/Runner/Info.plist`
-Startup crash ("deactivated widget's ancestor")
-Keep `initState` synchronous and create the `TabController` first.
-Check `mounted` after every `await`, before `setState` or `context`.
-Run one-time work (connectivity, permissions) from `initState`, not `build`.
-Adding a new server
-Server URLs are constants in `lib/main.dart`, for example `MEDIA_URL`, `SEASON_URL` and `EPISODE_URL`.
-Add the new base URL, using `https` and a trailing slash:
-```dart
-   const NEW_SERVER_URL = "https://example.com/Movie/";
-   ```
-Use it where the app builds the link (replace `id` with your value):
-```dart
-   final url = Uri.parse('$NEW_SERVER_URL$id');
-   ```
-Add it to your server picker, if the app has one.
-Test a movie, a season and an episode, as far as the server supports them.
-OTA updates (GitHub Releases)
-Repository: `oldismaeel/valyria_showtime_flutter` (public).
-The app checks the latest release, then opens the download in a browser.
-Publish a release
-Raise the version in `pubspec.yaml`, for example `1.2.0+5`.
-Build with the same signing key as the installed app:
-```powershell
-   flutter build apk --release
-   ```
-Create a GitHub release tagged `v1.2.0`. It must not be a draft or pre-release.
-Attach `build/app/outputs/flutter-apk/app-release.apk` without renaming it.
-Write the release notes. They appear in the update popup.
-App setup
-Call `checkForUpdates(context)` after the first frame.
-Download link:
-`https://github.com/oldismaeel/valyria_showtime_flutter/releases/latest/download/app-release.apk`
-Default-browser opening uses the `valyria/browser` channel in `MainActivity.kt` (Android only).
-Test
-Install an older version, publish a newer release, and open the app. The popup should appear and the APK should download and install over the old app.
-Known issue
-GitHub asked for sign-in on one phone when opening the release page. If the direct APK link does the same, host the APK elsewhere and change `_releaseUrl`.
+
+More in the [development notes](DEVELOPMENT.md).
+
+## 🙏 Credits
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+## ⚖️ Fair play
+
+Only stream or download content you have the right to access.
