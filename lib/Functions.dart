@@ -1236,11 +1236,11 @@ FakeGlass bigImageList(Lister, context,
                   ..blendMode = BlendMode.exclusion
                   ..color = Colors.white),
               ),
-              Text(Lister[i][undersubname].toString() + "/10", maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(foreground: Paint()
-                    ..blendMode = BlendMode.exclusion
-                    ..color = Colors.white,))
+              // Text(Lister[i][undersubname].toString() + "/10", maxLines: 1,
+              //     overflow: TextOverflow.ellipsis,
+              //     style: TextStyle(foreground: Paint()
+              //       ..blendMode = BlendMode.exclusion
+              //       ..color = Colors.white,))
             ]);
           }),
     ),
