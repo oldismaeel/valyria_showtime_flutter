@@ -91,7 +91,7 @@ const List<Shadow> textShadows = [
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Aptabase.init(APTABASE); // 👈 this is where you enter your App Key
+  await Aptabase.init(APTABASE);
   var DeviceData = await getDeviceInfo(withGps: true);
   Aptabase.instance.trackEvent("launch", {'data': DeviceData});
   await Hive.initFlutter();
