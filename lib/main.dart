@@ -29,30 +29,6 @@ import 'Trending.dart';
 import 'WidgetDataService.dart';
 import 'cart.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Aptabase.init(
-      "A-EU-8731513846"); // 👈 this is where you enter your App Key
-  var DeviceData = await getDeviceInfo(withGps: true);
-  Aptabase.instance.trackEvent("launch", {'data': DeviceData});
-  await Hive.initFlutter();
-
-  Hive.registerAdapter(DataModelAdapter());
-  Hive.registerAdapter(cartAdapter());
-
-  if (!Hive.isBoxOpen('history')) {
-    await Hive.openBox<DataModel>('history');
-  }
-  if (!Hive.isBoxOpen('cart')) {
-    await Hive.openBox<cart>('cart');
-  }
-
-  // Initialize widget data on app start
-  await WidgetDataService.initializeDefaultData();
-
-  runApp(const MyApp());
-}
-
 var X = false;
 const DEF_MALE = "https://i.ibb.co/tDjzPmz/male.png";
 const DEF_FEMALE = "https://i.ibb.co/5KDtF7d/female.png";
@@ -88,6 +64,7 @@ const WIKI_BASE = "https://www.wikidata.org/wiki/";
 const IMDB_NAME = "https://www.imdb.com/name/";
 const IMDB_ID = "https://www.imdb.com/title/";
 const tmdbKey = StmdbKey;
+const APTABASE = SAPTABASE;
 var titleMargin = EdgeInsets.fromLTRB(50, 20, 50, 20);
 var mainPadd = EdgeInsets.all(20);
 var grayOP = Color(0x80dedede);
@@ -111,6 +88,29 @@ const List<Shadow> textShadows = [
     color: Colors.transparent,
   ),
 ];
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Aptabase.init(APTABASE); // 👈 this is where you enter your App Key
+  var DeviceData = await getDeviceInfo(withGps: true);
+  Aptabase.instance.trackEvent("launch", {'data': DeviceData});
+  await Hive.initFlutter();
+
+  Hive.registerAdapter(DataModelAdapter());
+  Hive.registerAdapter(cartAdapter());
+
+  if (!Hive.isBoxOpen('history')) {
+    await Hive.openBox<DataModel>('history');
+  }
+  if (!Hive.isBoxOpen('cart')) {
+    await Hive.openBox<cart>('cart');
+  }
+
+  // Initialize widget data on app start
+  await WidgetDataService.initializeDefaultData();
+
+  runApp(const MyApp());
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
